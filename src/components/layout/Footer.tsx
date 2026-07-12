@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/icons";
 import { callHref, siteConfig, whatsappHref, defaultWhatsappMessage } from "@/lib/site-config";
@@ -23,8 +24,14 @@ export function Footer() {
     <footer className="bg-canopy noise-overlay text-stone-100">
       <div className="container-luxe py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
-          <span className="font-display text-2xl font-semibold text-white">Vedu&rsquo;s Hill Aura</span>
-          <p className="mt-4 text-sm leading-relaxed text-stone-300">
+          <Image
+            src="/images/vedus-hill-aura-logo.jpg"
+            alt="Vedu's Hill Aura"
+            width={220}
+            height={207}
+            className="h-16 w-auto object-contain shadow-soft"
+          />
+          <p className="mt-5 text-sm leading-relaxed text-stone-300">
             A premium 3BHK holiday villa in Kodaikanal, 500 metres from Kodaikanal Lake. Built
             for families, friends, and travellers who want privacy, comfort, and the hills done
             properly.

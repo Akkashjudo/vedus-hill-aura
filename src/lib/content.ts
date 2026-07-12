@@ -1,84 +1,68 @@
 export type GalleryImage = {
   src: string;
   alt: string;
-  category: "Exterior" | "Living" | "Bedroom" | "Kitchen" | "Bathroom" | "Detail";
 };
 
 export const galleryImages: GalleryImage[] = [
   {
     src: "/images/villa-exterior-night-glass-facade-kodaikanal.jpg",
     alt: "Vedu's Hill Aura luxury villa in Kodaikanal lit up at night, glass facade",
-    category: "Exterior",
   },
   {
     src: "/images/villa-exterior-day-facade-kodaikanal.jpg",
     alt: "Front facade of Vedu's Hill Aura 3BHK villa near Kodaikanal Lake in daylight",
-    category: "Exterior",
   },
   {
     src: "/images/villa-glass-terrace-lounge-kodaikanal.jpg",
     alt: "Glass-enclosed terrace lounge seating at the Kodaikanal villa with string lights",
-    category: "Living",
   },
   {
     src: "/images/villa-glass-atrium-staircase-kodaikanal.jpg",
     alt: "Glass atrium staircase inside the luxury villa in Kodaikanal",
-    category: "Living",
   },
   {
     src: "/images/villa-living-room-wooden-flooring-kodaikanal.jpg",
     alt: "Living room with warm wooden flooring and sofa at Vedu's Hill Aura",
-    category: "Living",
   },
   {
     src: "/images/villa-living-room-grey-sofa-tv-kodaikanal.jpg",
     alt: "Living room lounge with grey sofa and television at the Kodaikanal holiday villa",
-    category: "Living",
   },
   {
     src: "/images/villa-bedroom-luxury-linen-kodaikanal.jpg",
     alt: "Master bedroom with premium black linen and folded towel art in the Kodaikanal villa",
-    category: "Bedroom",
   },
   {
     src: "/images/villa-bedroom-king-bed-kodaikanal.jpg",
     alt: "King-size bedroom with wooden headboard and reading lights at Vedu's Hill Aura",
-    category: "Bedroom",
   },
   {
     src: "/images/villa-bedroom-sage-wardrobe-kodaikanal.jpg",
     alt: "Bedroom with sage-green wardrobe and warm bedding in the 3BHK villa Kodaikanal",
-    category: "Bedroom",
   },
   {
     src: "/images/villa-bedroom-glass-door-view-kodaikanal.jpg",
     alt: "Bedroom sliding glass door opening to the private balcony at the villa",
-    category: "Bedroom",
   },
   {
     src: "/images/villa-fully-equipped-kitchen-kodaikanal.jpg",
     alt: "Fully equipped modern kitchen at Vedu's Hill Aura holiday home in Kodaikanal",
-    category: "Kitchen",
   },
   {
     src: "/images/villa-bathroom-hot-water-kodaikanal.jpg",
     alt: "Clean modern bathroom with hot water shower at the Kodaikanal villa",
-    category: "Bathroom",
   },
   {
     src: "/images/villa-bedroom-wall-art-kodaikanal.jpg",
     alt: "Coastal-inspired wall art detail above the bed at Vedu's Hill Aura",
-    category: "Detail",
   },
   {
     src: "/images/villa-interior-gallery-decor-kodaikanal.jpg",
     alt: "Curated gallery wall decor inside the luxury villa in Kodaikanal",
-    category: "Detail",
   },
   {
     src: "/images/villa-room-amenities-nightstand-kodaikanal.jpg",
     alt: "In-room amenities including kettle and water bottle on the bedside table",
-    category: "Detail",
   },
 ];
 

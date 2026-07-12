@@ -7,7 +7,7 @@
   "background_color": "#faf8f3",
   "theme_color": "#0f2a1e",
   "icons": [
-    { "src": "/icon", "sizes": "64x64", "type": "image/png" },
-    { "src": "/apple-icon", "sizes": "180x180", "type": "image/png" }
+    { "src": "/icon", "sizes": "1292x1217", "type": "image/jpeg" },
+    { "src": "/apple-icon", "sizes": "1292x1217", "type": "image/jpeg" }
   ]
 }

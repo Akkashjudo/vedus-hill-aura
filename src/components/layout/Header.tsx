@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { LogoMark } from "@/components/ui/LogoMark";
 import { callHref, siteConfig } from "@/lib/site-config";
 
 const navLinks = [
@@ -51,24 +51,15 @@ export function Header() {
       }`}
     >
       <div className="container-luxe flex h-[76px] items-center justify-between">
-        <Link href="#top" className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
-          <LogoMark size={40} className="shrink-0 sm:w-11 sm:h-11 drop-shadow-sm" />
-          <span className="flex flex-col leading-none min-w-0">
-            <span
-              className={`font-display text-base sm:text-xl md:text-2xl font-semibold tracking-tight transition-colors truncate ${
-                scrolled || open ? "text-pine-900" : "text-white"
-              }`}
-            >
-              Vedu&rsquo;s Hill Aura
-            </span>
-            <span
-              className={`text-[9px] sm:text-[10px] tracking-[0.3em] uppercase mt-0.5 transition-colors ${
-                scrolled || open ? "text-gold-600" : "text-gold-300"
-              }`}
-            >
-              Kodaikanal
-            </span>
-          </span>
+        <Link href="#top" className="flex items-center shrink-0 min-w-0">
+          <Image
+            src="/images/vedus-hill-aura-logo.jpg"
+            alt="Vedu's Hill Aura"
+            width={220}
+            height={207}
+            priority
+            className="h-12 sm:h-14 w-auto object-contain shadow-soft"
+          />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8">

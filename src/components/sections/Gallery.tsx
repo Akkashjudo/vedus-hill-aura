@@ -5,20 +5,10 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { galleryImages, type GalleryImage } from "@/lib/content";
-
-const categories = ["All", "Exterior", "Living", "Bedroom", "Kitchen", "Bathroom", "Detail"] as const;
+import { galleryImages } from "@/lib/content";
 
 export function Gallery() {
-  const [filter, setFilter] = useState<(typeof categories)[number]>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-
-  const filtered: GalleryImage[] =
-    filter === "All" ? galleryImages : galleryImages.filter((g) => g.category === filter);
-
-  const openAt = (img: GalleryImage) => {
-    setLightboxIndex(galleryImages.findIndex((g) => g.src === img.src));
-  };
 
   const close = () => setLightboxIndex(null);
   const next = () =>
@@ -40,38 +30,23 @@ export function Gallery() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.14}>
-          <div className="mt-10 flex flex-wrap gap-2">
-            {categories.map((c) => (
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+          {galleryImages.map((img, i) => (
+            <Reveal key={img.src} delay={Math.min(i * 0.04, 0.3)}>
               <button
-                key={c}
-                onClick={() => setFilter(c)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
-                  filter === c ? "bg-pine-900 text-white" : "bg-white text-ink-600 hover:bg-stone-200 border border-border-soft"
-                }`}
+                onClick={() => setLightboxIndex(i)}
+                className="img-zoom relative block w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-soft"
               >
-                {c}
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  loading="lazy"
+                  className="object-cover"
+                />
               </button>
-            ))}
-          </div>
-        </Reveal>
-
-        <div className="mt-8 columns-2 md:columns-3 gap-4 [column-fill:_balance]">
-          {filtered.map((img) => (
-            <button
-              key={img.src}
-              onClick={() => openAt(img)}
-              className="img-zoom mb-4 block w-full rounded-2xl overflow-hidden shadow-soft break-inside-avoid"
-            >
-              <Image
-                src={img.src}
-                alt={img.alt}
-                width={600}
-                height={750}
-                loading="lazy"
-                className="h-auto w-full object-cover"
-              />
-            </button>
+            </Reveal>
           ))}
         </div>
       </div>

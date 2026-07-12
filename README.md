@@ -18,11 +18,12 @@ Open [http://localhost:3000](http://localhost:3000).
    field). This value drives canonical URLs, sitemap, robots.txt, and JSON-LD.
 2. **Email** — replace the placeholder `stay@vedushillaura.com` in `site-config.ts` with a
    monitored inbox.
-3. **Logo** — the header currently uses a text wordmark and a generated monogram favicon
-   (`src/app/icon.tsx`, `apple-icon.tsx`). To use the real circular "Vedu's Hill Aura"
-   logo artwork instead: drop the file at `public/logo.png` (transparent PNG, at least
-   512×512) and swap the wordmark `<span>` in `src/components/layout/Header.tsx` for an
-   `<Image src="/logo.png" .../>`, and update the `logo` references in `src/lib/schema.ts`.
+3. **Logo** — the real logo is in place at `public/images/vedus-hill-aura-logo.jpg` and used
+   in the header, footer, favicon (`src/app/icon.jpg`), and apple touch icon
+   (`src/app/apple-icon.jpg`). It's a JPG with its own dark-green/gold background baked in
+   (not transparent) — if you get a transparent PNG version later, swap the file at that
+   same path and update its `width`/`height` props in `Header.tsx`/`Footer.tsx` to match
+   the new aspect ratio.
 4. **Geo coordinates** — confirm the exact villa pin in Google Maps and update
    `geo.latitude` / `geo.longitude` in `site-config.ts`.
 5. **Deploy** — Vercel is recommended for Next.js (zero-config, edge CDN, image
@@ -35,7 +36,7 @@ strategy, off-page SEO, and the monthly marketing checklist.
 
 ```
 src/
-  app/                  routes, metadata, sitemap/robots, dynamic OG image & icons
+  app/                  routes, metadata, sitemap/robots, dynamic OG image, static favicon/apple-icon
   components/
     layout/             Header, Footer, StickyActions (WhatsApp/Call)
     sections/           one file per homepage section

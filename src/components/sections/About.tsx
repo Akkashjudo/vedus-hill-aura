@@ -26,8 +26,8 @@ export function About() {
             </div>
             <div className="hidden sm:block absolute -bottom-8 -right-4 lg:-right-10 w-48 rounded-2xl overflow-hidden shadow-lift border-4 border-bg-page">
               <Image
-                src="/images/villa-glass-terrace-lounge-kodaikanal.jpg"
-                alt="Glass-enclosed terrace lounge at Vedu's Hill Aura villa"
+                src="/images/villa-bathroom-hot-water-kodaikanal.jpg"
+                alt="Clean modern bathroom with hot water shower at Vedu's Hill Aura villa"
                 width={400}
                 height={500}
                 className="h-56 w-full object-cover"

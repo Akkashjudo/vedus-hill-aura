@@ -20,11 +20,11 @@ const moments = [
   },
   {
     time: "Evening",
-    title: "The Glass Lounge, Lit Up",
+    title: "The Villa, Lit Up",
     description:
-      "String lights, floor-to-ceiling glass, and the hill air turning cold — this is where every stay at Vedu’s Hill Aura ends up after dark.",
-    image: "/images/villa-glass-atrium-staircase-kodaikanal.jpg",
-    alt: "Glass atrium staircase inside the luxury villa in Kodaikanal at dusk",
+      "String lights, warm glass reflections, and the hill air turning cold — this is what Vedu’s Hill Aura looks like after dark, and why nobody wants to leave the terrace.",
+    image: "/images/villa-exterior-night-glass-facade-kodaikanal.jpg",
+    alt: "Vedu's Hill Aura villa exterior lit up in the evening, warm lighting through the glass facade",
   },
 ];
 

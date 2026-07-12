@@ -33,22 +33,26 @@ function StatItem({ icon: Icon, value, label }: (typeof stats)[number]) {
 export function Hero() {
   return (
     <section className="relative w-full bg-pine-950" style={{ minHeight: "max(100svh, 620px)" }}>
-      {/* Background image + overlay, isolated in its own clipped layer so it never affects
-          the layout or clipping of the content below it. */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* Background image + overlay, pinned to exactly one viewport tall (not the whole
+          section, which can grow taller than 100svh when hero content wraps onto extra
+          lines). This keeps the object-position crop math predictable on every screen
+          size instead of drifting with content length. Mobile object-position is left
+          untouched — only the tablet/desktop tiers are retuned to keep the roofline in
+          frame on wide aspect ratios. */}
+      <div className="absolute inset-x-0 top-0 h-[100svh] min-h-[620px] overflow-hidden">
         <Image
           src="/images/villa-exterior-day-facade-kodaikanal.jpg"
           alt="Vedu's Hill Aura luxury 3BHK villa exterior in daylight, Bear Shola Road, Kodaikanal"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[50%_30%] sm:object-[50%_24%] lg:object-[50%_20%]"
+          className="object-cover object-[50%_30%] sm:object-[50%_22%] lg:object-[50%_12%] xl:object-[50%_8%]"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(100deg, rgba(6,14,10,0.82) 0%, rgba(6,14,10,0.58) 38%, rgba(6,14,10,0.28) 75%, rgba(6,14,10,0.35) 100%), linear-gradient(0deg, rgba(6,14,10,0.5) 0%, rgba(6,14,10,0.05) 22%, rgba(6,14,10,0.05) 65%, rgba(6,14,10,0.4) 100%)",
+              "linear-gradient(100deg, rgba(6,14,10,0.82) 0%, rgba(6,14,10,0.58) 38%, rgba(6,14,10,0.28) 75%, rgba(6,14,10,0.35) 100%), linear-gradient(0deg, rgba(6,14,10,0.92) 0%, rgba(6,14,10,0.15) 22%, rgba(6,14,10,0.08) 60%, rgba(6,14,10,0.42) 100%)",
           }}
         />
       </div>

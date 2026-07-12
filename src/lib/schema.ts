@@ -14,7 +14,7 @@ export function buildLodgingBusinessSchema() {
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
     image: galleryImages.slice(0, 8).map((img) => absoluteUrl(img.src)),
-    logo: absoluteUrl("/logo.png"),
+    logo: absoluteUrl("/images/vedus-hill-aura-logo.jpg"),
     priceRange: `₹${siteConfig.pricing.oneNight.toLocaleString("en-IN")} per night`,
     address: {
       "@type": "PostalAddress",
@@ -63,7 +63,7 @@ export function buildOrganizationSchema() {
     "@id": `${siteConfig.domain}/#organization`,
     name: siteConfig.businessName,
     url: siteConfig.domain,
-    logo: absoluteUrl("/logo.png"),
+    logo: absoluteUrl("/images/vedus-hill-aura-logo.jpg"),
     image: absoluteUrl(siteConfig.images.ogImage),
     sameAs: [siteConfig.social.instagram],
     contactPoint: {
