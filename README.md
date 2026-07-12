@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vedu's Hill Aura — Website
 
-## Getting Started
+Next.js (App Router, TypeScript, Tailwind CSS v4, Framer Motion) production site for
+Vedu's Hill Aura, a luxury 3BHK villa in Kodaikanal.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before going live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Domain** — buy the real domain and set it in `src/lib/site-config.ts` (`domain`
+   field). This value drives canonical URLs, sitemap, robots.txt, and JSON-LD.
+2. **Email** — replace the placeholder `stay@vedushillaura.com` in `site-config.ts` with a
+   monitored inbox.
+3. **Logo** — the header currently uses a text wordmark and a generated monogram favicon
+   (`src/app/icon.tsx`, `apple-icon.tsx`). To use the real circular "Vedu's Hill Aura"
+   logo artwork instead: drop the file at `public/logo.png` (transparent PNG, at least
+   512×512) and swap the wordmark `<span>` in `src/components/layout/Header.tsx` for an
+   `<Image src="/logo.png" .../>`, and update the `logo` references in `src/lib/schema.ts`.
+4. **Geo coordinates** — confirm the exact villa pin in Google Maps and update
+   `geo.latitude` / `geo.longitude` in `site-config.ts`.
+5. **Deploy** — Vercel is recommended for Next.js (zero-config, edge CDN, image
+   optimization included). Connect the repo and point the domain's DNS at it.
 
-## Learn More
+See [SEO-STRATEGY.md](./SEO-STRATEGY.md) for Google Business Profile setup, review
+strategy, off-page SEO, and the monthly marketing checklist.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/                  routes, metadata, sitemap/robots, dynamic OG image & icons
+  components/
+    layout/             Header, Footer, StickyActions (WhatsApp/Call)
+    sections/           one file per homepage section
+    ui/                 Button, Reveal (scroll animation), icons
+  lib/
+    site-config.ts       NAP, pricing, contact — single source of truth
+    content.ts            gallery, amenities, FAQ, testimonials, nearby places copy
+    schema.ts              JSON-LD builders (LodgingBusiness, Organization, FAQPage, Breadcrumb)
+public/images/            property photos, SEO-friendly filenames
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Editing content
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Almost all copy (amenities, FAQ, testimonials, nearby attractions, booking steps) lives in
+`src/lib/content.ts`. Pricing and contact details live in `src/lib/site-config.ts`. Edit
+those two files for routine updates without touching component code.

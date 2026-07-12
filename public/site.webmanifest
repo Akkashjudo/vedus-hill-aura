@@ -1,0 +1,13 @@
+{
+  "name": "Vedu's Hill Aura — Luxury Villa in Kodaikanal",
+  "short_name": "Vedu's Hill Aura",
+  "description": "Premium 3BHK holiday villa in Kodaikanal, 500m from Kodaikanal Lake.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#0f2a1e",
+  "icons": [
+    { "src": "/icon", "sizes": "64x64", "type": "image/png" },
+    { "src": "/apple-icon", "sizes": "180x180", "type": "image/png" }
+  ]
+}

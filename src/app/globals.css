@@ -1,26 +1,246 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   VEDU'S HILL AURA — Design Tokens
+   Palette concept: pine forest canopy, mountain mist, granite stone,
+   wood interiors, brass hospitality accents.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Pine — primary (deep forest, used for nav, headings on light, CTAs) */
+  --pine-950: #0a1c14;
+  --pine-900: #0f2a1e;
+  --pine-800: #163a29;
+  --pine-700: #1f4d37;
+  --pine-600: #2a6247;
+  --pine-500: #3a7a5a;
+  --pine-400: #5c9878;
+
+  /* Stone — secondary (warm neutral, cards, backgrounds) */
+  --stone-50: #faf7f1;
+  --stone-100: #f4efe4;
+  --stone-200: #e8e0cd;
+  --stone-300: #d6c9ab;
+  --stone-400: #b9a780;
+  --stone-500: #9c8763;
+  --stone-600: #766b4e;
+  --stone-700: #5c5137;
+  --stone-800: #3c3626;
+  --stone-900: #26221a;
+
+  /* Mist — cool grey-green, used for dividers, glass, backgrounds */
+  --mist-50: #f4f6f3;
+  --mist-100: #e7ece5;
+  --mist-200: #d3ddce;
+  --mist-300: #b6c5ae;
+
+  /* Gold — accent (brass hospitality detail, used sparingly) */
+  --gold-300: #e3c576;
+  --gold-400: #cda355;
+  --gold-500: #b3873c;
+  --gold-600: #8f6a2c;
+
+  /* Ink — text */
+  --ink-900: #181d18;
+  --ink-800: #262c25;
+  --ink-600: #4b5449;
+  --ink-400: #7c8577;
+
+  /* Surfaces */
+  --bg-page: #faf8f3;
+  --bg-panel: #ffffff;
+  --border-soft: #e5ddc9;
+  --border-strong: #cabf9e;
+
+  /* Gradients */
+  --gradient-canopy: linear-gradient(180deg, #0a1c14 0%, #163a29 55%, #1f4d37 100%);
+  --gradient-mist: linear-gradient(180deg, rgba(244,246,243,0) 0%, #f4f6f3 100%);
+  --gradient-gold: linear-gradient(135deg, #e3c576 0%, #b3873c 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 100%);
+
+  --shadow-soft: 0 1px 2px rgba(24,29,24,0.04), 0 8px 24px -8px rgba(24,29,24,0.10);
+  --shadow-lift: 0 24px 60px -20px rgba(10,28,20,0.35);
+  --shadow-gold: 0 12px 32px -8px rgba(179,135,60,0.35);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pine-950: var(--pine-950);
+  --color-pine-900: var(--pine-900);
+  --color-pine-800: var(--pine-800);
+  --color-pine-700: var(--pine-700);
+  --color-pine-600: var(--pine-600);
+  --color-pine-500: var(--pine-500);
+  --color-pine-400: var(--pine-400);
+
+  --color-stone-50: var(--stone-50);
+  --color-stone-100: var(--stone-100);
+  --color-stone-200: var(--stone-200);
+  --color-stone-300: var(--stone-300);
+  --color-stone-400: var(--stone-400);
+  --color-stone-500: var(--stone-500);
+  --color-stone-700: var(--stone-700);
+  --color-stone-800: var(--stone-800);
+  --color-stone-900: var(--stone-900);
+
+  --color-mist-50: var(--mist-50);
+  --color-mist-100: var(--mist-100);
+  --color-mist-200: var(--mist-200);
+  --color-mist-300: var(--mist-300);
+
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-ink-600: var(--ink-600);
+  --color-ink-400: var(--ink-400);
+
+  --color-bg-page: var(--bg-page);
+  --color-bg-panel: var(--bg-panel);
+  --color-border-soft: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border-soft);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--gold-300);
+    color: var(--pine-950);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .container-luxe {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-luxe { padding-inline: 2.5rem; }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-panel {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .glass-panel-light {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+  }
+
+  .kicker-light {
+    color: var(--gold-300);
+  }
+
+  .rule-gold {
+    width: 44px;
+    height: 2px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+  }
+
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-lift { box-shadow: var(--shadow-lift); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+
+  .bg-canopy { background: var(--gradient-canopy); }
+  .bg-gold-gradient { background: var(--gradient-gold); }
+
+  .noise-overlay {
+    position: relative;
+    isolation: isolate;
+  }
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .magnetic-btn {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  }
+  .magnetic-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .img-zoom {
+    overflow: hidden;
+  }
+  .img-zoom img {
+    transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .img-zoom:hover img {
+    transform: scale(1.06);
+  }
+
+  .clip-arch {
+    clip-path: polygon(0 6%, 100% 0, 100% 100%, 0% 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
